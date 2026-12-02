@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = jacana_verify_install();
+    if failed != 0 {
+        stderr_line("jacana: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(jacana_check_name(failed));
+        process_exit(1);
+    }
+    println!("jacana: installation checks passed");
+}
