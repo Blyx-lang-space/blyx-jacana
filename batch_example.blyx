@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(jacana_batch_header());
+    println!(jacana_batch_record("0,6\t2,6\t1,1"));
+    println!(jacana_batch_record("1,1\t2,2\t2,1"));
+}
