@@ -1,0 +1,3 @@
+trace_id	weights	trials	events
+request-42	1,1	2,6	0,6
+request-42	2,1	2,2	1,1
