@@ -19,4 +19,12 @@ fn main() {
     if args_len(jacana_bind_columns("trace_id")) != 0 { process_exit(4); }
     if at(jacana_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
     if at(jacana_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+
+    let exported = jacana_bind_columns("﻿events\ttrials\tweights");
+    let clean = jacana_bind_columns("events\ttrials\tweights");
+    if args_len(exported) == 0 || args_join(exported, "|") != args_join(clean, "|") { process_exit(41); }
+    let marked_row = jacana_bound_record(exported, "0,6\t2,6\t1,1");
+    if len(marked_row) == 0 || at(marked_row, 0) != 0.0 { process_exit(42); }
+    if args_len(jacana_bind_columns("events\t﻿trials\tweights")) != 0 { process_exit(43); }
+    if args_len(jacana_bind_columns("﻿﻿events\ttrials\tweights")) != 0 { process_exit(44); }
 }
